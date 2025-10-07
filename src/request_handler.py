@@ -4,12 +4,13 @@ from src.router import Router
 
 
 class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
+    """Отвечает за обработку входящих запросов от клиентов"""
     def __init__(self, *args, **kwargs):
         self.router = Router()
         super().__init__(*args, **kwargs)
 
     def do_GET(self):
-        # Существующая логика GET
+        """Обработка GET-запросов"""
         html_url = self.router.get_html_url(self.path)
         html_content = self.router.fetch_html(html_url)
         self.send_response(200)
@@ -18,6 +19,7 @@ class SimpleHTTPRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(html_content.encode('utf-8'))
 
     def do_POST(self):
+        """Обработка POST-запросов"""
         content_length = int(self.headers.get('Content-Length', 0))
         post_data = self.rfile.read(content_length).decode('utf-8')
 

@@ -3,6 +3,7 @@ from src.request_handler import SimpleHTTPRequestHandler
 
 
 def run(port=8080):
+    """Запуск сервера"""
     server_address = ('', port)
     httpd = HTTPServer(server_address, SimpleHTTPRequestHandler)
 
@@ -17,3 +18,7 @@ def run(port=8080):
         httpd.serve_forever()
     except KeyboardInterrupt:
         print("\nСервер остановлен")
+        pass
+
+    httpd.server_close()
+    print("\nСервер остановлен")
